@@ -113,7 +113,21 @@ Findings:
 Prefetch ON is 0.14–0.20 s slower in every #8 configuration. Under misscpu, prefetch can change tokens
 (it changes which experts run on the CPU), so the benchmark records that instead of failing.
 With share 0.34, tokens first diverge from #6 at positions 15–43 in 5 of 10 prompts; output quality
-has not been checked yet. Hit rate is not comparable across these rows: CPU-run misses are not cache accesses.
+was then checked (below). Hit rate is not comparable across these rows: CPU-run misses are not cache accesses.
+
+**Quality check** (`tests/quality_misscpu.py`, 10 prompts × 64 positions, teacher-forced on #6's tokens, so every
+mode sees identical inputs and any difference is purely numerical):
+
+| Mode | Top-1 agreement with gpu8 | Mean KL (nats) | Logit gap (gpu8 top-1 vs top-2) where the top token changed |
+|---|---|---|---|
+| gpu8 (control) | 640/640 = 100% | 0 | — |
+| misscpu, bf16 CPU math (#8b) | 634/640 = 99.1% | 9.1e-4 | 0, 0, 0, 0, 0, 0.0625 |
+| misscpu, fp32 CPU math (diagnostic) | 629/640 = 98.3% | 1.4e-3 | 0 ×7, 0.0625, 0.125, 0.125, 0.25 |
+
+Every bf16 flip is an exact tie in gpu8's bf16 logits (gap 0) or one bf16 step (0.0625); 4.4% of all positions
+are that close. fp32 CPU math is not closer, so the flips come from any change in arithmetic order, not from
+bf16 on the CPU. For comparison, the baseline (HF's native MoE) agrees with the study's tokens on 98.6% of positions.
+The free-running divergence (5/10 prompts) is these tie flips followed by divergent continuations.
 
 ## Diagnostics behind each step
 
