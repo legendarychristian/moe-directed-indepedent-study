@@ -46,6 +46,8 @@ misses, evictions and generated tokens must equal the previous run exactly
 | 5 | **Top-8 prefetch**: prefetch the 8 highest experts of the nearest-neighbour map | E | Yes (prefetch ON only); intended | `predictor.predict_topk`, `--prefetch-topk 8` | `final_gpu8opt_top8_nn_c128_t64_v1` |
 | 6 | **Pinned experts**: pin CPU expert weights once, copy directly, no staging buffers | D | **No** (gated by `tests/verify_mrs_unchanged.py --pin-experts`) | `model.py`, `cache.py`, `--pin-experts` | `final_gpu8pin_top8_nn_c128_t64_v1` |
 | 7 | **Prefetch ordering + guard**: enqueue prefetches after the layer's demand loads (`--defer-prefetch`); skip a prefetch whose victim has a higher MRS score (`--prefetch-guard`); no host sync on eviction when pinned | E, G | Deferral and the sync removal: **no** (gate passed). Guard: yes (prefetch ON only) | `cache.py`, `executor.py` | `final_gpu8defer_top8_…`, `final_gpu8guard_top8_…`, `final_gpu8guard_top8_t095_…` (10 prompts) |
+| 8a | **One index upload per layer**: the executor built a CUDA index tensor per expert group with a blocking copy (host waited for the GPU between experts); now one non-blocking upload per layer | B | **No** (gate passed, 3 prompts) | `executor.py` | `final_gpu8idx_nn_c128_t64_v1` (10 prompts) |
+| 8b | **misscpu**: in decode, uncached experts run on the CPU in bf16 (0.22 ms vs 0.47 ms to copy); the top share of misses by MRS score is still loaded and cached. `MOE_SCHEDULER=misscpu`, `MOE_MISS_GPU_SHARE` | A, D | Yes, intended. Tokens can differ (CPU bf16 numerics) | `scheduler.py`, `executor.py` | `final_misscpu_s{0.5,0.34,0.2}_nn_c128_t64_v1` (10 prompts) |
 
 ## Results (end-to-end, mean per prompt)
 
@@ -97,6 +99,21 @@ Findings:
   Eight prefetches (3.8 ms) cannot hide in that window and delay the next layer's demand loads.
   The most prefetch could save at this budget is about 55–150 useful prefetches × 0.47 ms ≈ 0.03–0.07 s.
 - **Remaining levers are bytes, not scheduling:** fewer loads (axis F: the cache policy) or smaller transfers.
+
+## #8 screening (first 10 prompts, prefetch off unless noted; baseline 4.45 s)
+
+| | TTFT | Decode | Total | vs baseline | GPU loads | CPU expert runs | Tokens identical to #6 |
+|---|---|---|---|---|---|---|---|
+| #6 pinned | 0.46 s | 18.7 tok/s | 3.83 s | 1.16× | 5,978 | 0 | 10/10 |
+| #8a gpu8 + index fix | 0.40 s | 21.5 tok/s | 3.32 s | 1.34× | 5,978 | 0 | 10/10 |
+| #8b misscpu, GPU share 0.5 | 0.40 s | 26.7 tok/s | 2.77 s | 1.61× | 3,640 | 2,325 | 6/10 |
+| **#8b misscpu, GPU share 0.34** | **0.40 s** | **30.3 tok/s** | **2.48 s** | **1.80×** | 3,218 | 2,801 | 5/10 |
+| #8b misscpu, GPU share 0.2 | 0.40 s | 29.7 tok/s | 2.53 s | 1.76× | 2,257 | 3,820 | 5/10 |
+
+Prefetch ON is 0.14–0.20 s slower in every #8 configuration. Under misscpu, prefetch can change tokens
+(it changes which experts run on the CPU), so the benchmark records that instead of failing.
+With share 0.34, tokens first diverge from #6 at positions 15–43 in 5 of 10 prompts; output quality
+has not been checked yet. Hit rate is not comparable across these rows: CPU-run misses are not cache accesses.
 
 ## Diagnostics behind each step
 

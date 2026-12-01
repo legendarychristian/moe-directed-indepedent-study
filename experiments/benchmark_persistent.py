@@ -45,6 +45,10 @@ def write_case(case_dir, engine, prompt, args, cap, method, history_sha, env):
     case_dir.mkdir(parents=True, exist_ok=True)
     rows, timings, deltas = [], {False: [], True: []}, []
     token_ids = None
+    identical = True
+    # misscpu computes some experts on the CPU (bf16), and which ones depends on the
+    # cache, so prefetch can flip a near-tied token. Record it instead of failing.
+    tolerate = os.environ.get("MOE_SCHEDULER") == "misscpu"
     for i in range(args.measured_pairs):
         # Vary order between prompts without relying on Python's randomized hash.
         offset = hashlib.sha256(prompt.encode()).digest()[0] % 2
@@ -58,7 +62,9 @@ def write_case(case_dir, engine, prompt, args, cap, method, history_sha, env):
             if token_ids is None:
                 token_ids = ids
             if token_ids != ids:
-                raise RuntimeError("Prefetch changed generated tokens")
+                if not tolerate:
+                    raise RuntimeError("Prefetch changed generated tokens")
+                identical = False
             row = {
                 "round": i + 1, "phase": "measured", "prefetch": "on" if enabled else "off",
                 "new_tokens": len(ids), "new_token_ids": json.dumps(ids),
@@ -86,7 +92,7 @@ def write_case(case_dir, engine, prompt, args, cap, method, history_sha, env):
         },
         "environment": env,
         "reference_new_token_ids": token_ids,
-        "all_output_ids_identical": True,
+        "all_output_ids_identical": identical,
         "median_off_s": off,
         "median_on_s": on,
         "median_difference_on_minus_off_s": on - off,
@@ -176,6 +182,9 @@ def main():
         record["prefetch_topk"] = a.prefetch_topk
     if a.pin_experts:  # absent = False, same compatibility rule
         record["pin_experts"] = True
+    if record["scheduler"] == "misscpu":
+        from moe_hybrid.scheduler import MISS_GPU_SHARE
+        record["miss_gpu_share"] = MISS_GPU_SHARE
     for k in ("defer_prefetch", "prefetch_guard"):  # absent = False, same rule
         if getattr(a, k):
             record[k] = True
@@ -185,7 +194,7 @@ def main():
         for k in ("protocol", "prompt_manifest_sha256", "history_sha256", "git_commit",
                   "tokens", "measured_pairs", "warmup_pairs_per_configuration",
                   "threshold", "alpha", "seed", "model", "cells", "prefetch_topk", "pin_experts",
-                  "defer_prefetch", "prefetch_guard"):
+                  "defer_prefetch", "prefetch_guard", "miss_gpu_share"):
             if old.get(k) != record.get(k):
                 raise RuntimeError(f"Output dir contains incompatible results ({k}); use another --output-dir")
     else:

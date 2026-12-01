@@ -159,7 +159,7 @@ class HybridMoE:
         gpu_count = GPU_COUNTS[MODE]
         cpu_count = 8 - gpu_count
 
-        assert (
+        assert MODE == "misscpu" or (
             gpu_count * self.stats["cpu_exec"]
             == cpu_count * self.stats["gpu_exec"]
         ), (
