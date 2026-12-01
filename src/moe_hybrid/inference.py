@@ -12,6 +12,7 @@ from .model import load_model_with_cpu_experts
 from .predictor import ExpertMapPredictor
 from .runtime import make_router_hook
 from .timing import TokenTimer
+from .profiling import PROFILE, GenerationMemory, collect_profile
 
 
 class HybridMoE:
@@ -23,20 +24,24 @@ class HybridMoE:
         predictor_method="nn",
         threshold=0.98,
         alpha=0.5,
+        prefetch_topk=1,
+        pin_experts=False,
     ):
+        if not 1 <= prefetch_topk <= 8:
+            raise ValueError("prefetch_topk must be in 1..8")
         if predictor_method not in ("nn", "mean"):
             raise ValueError(
                 "predictor_method must be 'nn' or 'mean'"
             )
 
         self.model, self.tokenizer, self.blocks, self.freed_bytes = (
-            load_model_with_cpu_experts(model_id)
+            load_model_with_cpu_experts(model_id, pin=pin_experts)
         )
 
         self.cache = SharedCache(
             self.blocks, capacity=capacity, alpha=alpha
         )
-        self.predictor = ExpertMapPredictor(history_path)
+        self.predictor = ExpertMapPredictor(history_path, device="cuda")
         self.observed = {}
         self.stats = {}
         self.prefetch_enabled = False
@@ -54,6 +59,7 @@ class HybridMoE:
             get_prefetch_enabled=lambda: self.prefetch_enabled,
             threshold=threshold,
             method=predictor_method,
+            topk=prefetch_topk,
         )
 
         self._hooks = []
@@ -79,6 +85,15 @@ class HybridMoE:
         self, prompt, max_new_tokens=8, prefetch=False
     ):
         self.cache.reset()
+        if not PROFILE:
+            return self._generate(prompt, max_new_tokens, prefetch)
+        with GenerationMemory() as memory:
+            result = self._generate(prompt, max_new_tokens, prefetch)
+        result.update(memory.metrics)
+        result.update(collect_profile(self.cache, self.stats))
+        return result
+
+    def _generate(self, prompt, max_new_tokens, prefetch):
         self.observed.clear()
         self.prefetch_enabled = prefetch
 
@@ -136,9 +151,18 @@ class HybridMoE:
             self.cache.hits + self.cache.misses
             == self.stats["gpu_exec"]
         )
+        from .scheduler import MODE, GPU_COUNTS
+
+        gpu_count = GPU_COUNTS[MODE]
+        cpu_count = 8 - gpu_count
+
         assert (
-            self.stats["cpu_exec"]
-            == 7 * self.stats["gpu_exec"]
+            gpu_count * self.stats["cpu_exec"]
+            == cpu_count * self.stats["gpu_exec"]
+        ), (
+            f"Invalid execution ratio for {MODE}: "
+            f"GPU={self.stats['gpu_exec']}, "
+            f"CPU={self.stats['cpu_exec']}"
         )
         assert len(self.cache.entries) <= self.capacity
 
