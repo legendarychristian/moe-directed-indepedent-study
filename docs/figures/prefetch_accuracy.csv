@@ -1,0 +1,2 @@
+prompts,predictions_per_prompt,confident_share,top1_exact_all,top1_exact_confident,top8_used_all,top8_used_confident,chance_top1,chance_top8,lookup_ms_per_prompt,prefetch_copy_ms_per_prompt
+20,756.0,0.1589,0.4921,0.6311,0.762,0.8478,0.0156,0.125,118.029,295.6933
