@@ -67,6 +67,10 @@ First 100 prompts, all runs complete (`baseline-moe-system/results/speed_table_1
 | #5 gpu8 + (4), top-8 prefetch | 0.87 s | 9.3 tok/s | 7.66 s | 1.77× | 0.58× as fast |
 | **#6 gpu8 + (4) + pinned, no prefetch** | **0.46 s** | **18.8 tok/s** | **3.81 s** | **3.56×** | **1.17× as fast** |
 | #6 gpu8 + (4) + pinned, top-8 prefetch | 0.46 s | 17.4 tok/s | 4.08 s | 3.31× | 1.09× as fast |
+| #8a #6 + index fix, no prefetch | 0.40 s | 21.6 tok/s | 3.33 s | 4.07× | 1.33× as fast |
+| #8a #6 + index fix, top-1 prefetch | 0.40 s | 20.7 tok/s | 3.44 s | 3.93× | 1.29× as fast |
+| **#8b misscpu (34% of misses to GPU), no prefetch** | **0.40 s** | **29.3 tok/s** | **2.55 s** | **5.30×** | **1.74× as fast** |
+| #8b misscpu (34% of misses to GPU), top-1 prefetch | 0.40 s | 27.2 tok/s | 2.72 s | 4.97× | 1.63× as fast |
 
 Findings:
 - **#2 executor (axis B):** TTFT 3.35 → 2.02 s; decode unchanged (one token per step, nothing to group).
@@ -74,6 +78,9 @@ Findings:
 - **#4 host fixes (axis C):** prefetch cost on gpu8 fell from +1.48 s to +0.18 s with identical prefetch decisions (GPU predictor search). No-prefetch time barely moved (7.35 → 7.28 s).
 - **#5 top-8 prefetch (axis E):** 94% of prefetched experts are used (579/613 per prompt), but total transfers rise 5,945 → 6,437 because prefetches evict experts needed later; net +0.37 s. Only 119/756 predictions pass the 0.98 gate.
 - **#6 pinned experts (axis D):** staging 3.19 s → 0; 7.28 → 3.81 s with identical cache decisions. The study is now faster than the LRU baseline (3.81 vs 4.44 s), because MRS needs 12% fewer expert loads (5,945 vs 6,742; hit rate 0.485 vs 0.415).
+- **#8a index upload (axis B):** 3.81 → 3.33 s, identical tokens on 100/100 prompts and identical cache decisions.
+- **#8b misscpu (axes A, D):** 3.33 → 2.55 s; GPU loads 5,945 → 3,211 per prompt, 2,788 expert runs on the CPU.
+  Free-running tokens identical to #6 on 43/100 prompts; teacher-forced top-1 agreement 99.1%, all flips at bf16 ties (see #8 quality check).
 - **Cache efficiency (axis F) is unchanged by #2–#6 efficiency work** (gates passed for #4 and #6: identical hits, misses, evictions and tokens).
 
 ## #7 screening (first 10 prompts, mean per prompt; baseline 4.45 s on these prompts)
@@ -147,6 +154,7 @@ The free-running divergence (5/10 prompts) is these tie flips followed by diverg
 | #4/#5: GPU gate (passed), top-8 and top-1 timing (100) | done |
 | #6 pinned: GPU gate (passed), top-8 timing (100) | done |
 | #7 deferred / guard / 0.95 screening (10 prompts) | done |
+| #8 screening (10 prompts), quality check, #8a and #8b 0.34 confirmation (100 prompts, `_v2` dirs) | done |
 | Profiled runs (I/O + memory) for #2–#6 | to do, after timing: `benchmark_profiled.py --reference-dir <timing dir>` |
 | Resume any run to 200 prompts | optional: same command without `--max-cells` |
 
@@ -163,7 +171,10 @@ python3 speed_table.py --prompts 100 --baseline results/vs_study_c128_t64/profil
   --run "#4 gpu8 + (4), top-1 prefetch=$S/final_gpu8opt_top1_nn_c128_t64_v1@on" \
   --run "#5 gpu8 + (4), top-8 prefetch=$S/final_gpu8opt_top8_nn_c128_t64_v1@on" \
   --run "#6 gpu8 + (4) + pinned, no prefetch=$S/final_gpu8pin_top8_nn_c128_t64_v1@off" \
-  --run "#6 gpu8 + (4) + pinned, top-8 prefetch=$S/final_gpu8pin_top8_nn_c128_t64_v1@on"
+  --run "#6 gpu8 + (4) + pinned, top-8 prefetch=$S/final_gpu8pin_top8_nn_c128_t64_v1@on" \
+  --run "#8a #6 + index fix, no prefetch=$S/final_gpu8idx_nn_c128_t64_v2@off" \
+  --run "#8b misscpu 34%, no prefetch=$S/final_misscpu_s0.34_nn_c128_t64_v2@off" \
+  --reference "#1 gpu6, old loop, no prefetch"
 ```
 
 Refresh the dashboard's numbers after a run finishes:
