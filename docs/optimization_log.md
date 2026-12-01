@@ -45,7 +45,7 @@ misses, evictions and generated tokens must equal the previous run exactly
 | 4 | **Host overhead (4)**: one D2H per layer instead of two, vectorized float64 MRS update, predictor search on GPU | C | **No**: MRS priorities bit-identical, 0/3000 victim changes, 0/3600 top-1 prediction changes (CPU test); GPU gate in `run_speed_matrix_100.sh` | `runtime.py`, `cache.py`, `predictor.py` | `final_gpu8opt_top1_nn_c128_t64_v1` (OFF rows) |
 | 5 | **Top-8 prefetch**: prefetch the 8 highest experts of the nearest-neighbour map | E | Yes (prefetch ON only); intended | `predictor.predict_topk`, `--prefetch-topk 8` | `final_gpu8opt_top8_nn_c128_t64_v1` |
 | 6 | **Pinned experts**: pin CPU expert weights once, copy directly, no staging buffers | D | **No** (gated by `tests/verify_mrs_unchanged.py --pin-experts`) | `model.py`, `cache.py`, `--pin-experts` | `final_gpu8pin_top8_nn_c128_t64_v1` |
-| 7 | *Planned*: issue all of a layer's loads up front, overlap with compute | G | Slightly (in-flight experts must be protected from eviction): run as a separate ablation | `executor.py` | — |
+| 7 | **Prefetch ordering + guard**: enqueue prefetches after the layer's demand loads (`--defer-prefetch`); skip a prefetch whose victim has a higher MRS score (`--prefetch-guard`); no host sync on eviction when pinned | E, G | Deferral and the sync removal: **no** (gate passed). Guard: yes (prefetch ON only) | `cache.py`, `executor.py` | `final_gpu8defer_top8_…`, `final_gpu8guard_top8_…`, `final_gpu8guard_top8_t095_…` (10 prompts) |
 
 ## Results (end-to-end, mean per prompt)
 
@@ -74,6 +74,30 @@ Findings:
 - **#6 pinned experts (axis D):** staging 3.19 s → 0; 7.28 → 3.81 s with identical cache decisions. The study is now faster than the LRU baseline (3.81 vs 4.44 s), because MRS needs 12% fewer expert loads (5,945 vs 6,742; hit rate 0.485 vs 0.415).
 - **Cache efficiency (axis F) is unchanged by #2–#6 efficiency work** (gates passed for #4 and #6: identical hits, misses, evictions and tokens).
 
+## #7 screening (first 10 prompts, mean per prompt; baseline 4.45 s on these prompts)
+
+Correction to the earlier plan: copies were already on a separate CUDA stream. The issue
+was ordering: one FIFO copy stream, with layer L+1 prefetches enqueued before layer L's demand loads.
+
+| Pinned gpu8, top-8 | Total OFF | Total ON | Prefetches | Useful | Total loads ON | Guard skips |
+|---|---|---|---|---|---|---|
+| #6 prefetch issued before demand loads | 3.83 s | 4.07 s | 614 | 580 | 6,457 | — |
+| #7 deferred | 3.77 s | 4.05 s | 612 | 578 | 6,447 | — |
+| #7 deferred + guard | 3.78 s | 3.89 s | 57 | 55 | 5,996 | 541 |
+| #7 deferred + guard, threshold 0.95 | 3.86 s | 3.94 s | 154 | 147 | 6,064 | 1,586 |
+
+OFF rows are identical work, so their 3.77–3.86 s spread is run-to-run noise (about ±0.05 s).
+
+Findings:
+- **Prefetch still does not pay off.** Deferral changed nothing (4.05 vs 4.07 s). The guard
+  removes the extra loads (5,996 vs 5,978 with prefetch off) but also blocks 90% of prefetches.
+  A predicted expert almost always has a lower MRS score than everything already cached.
+- **Why there is no room to overlap:** decode is PCIe-bound. Copies take about 73% of the time,
+  and the non-copy time per layer per token is about 1 ms, roughly 2 expert copies.
+  Eight prefetches (3.8 ms) cannot hide in that window and delay the next layer's demand loads.
+  The most prefetch could save at this budget is about 55–150 useful prefetches × 0.47 ms ≈ 0.03–0.07 s.
+- **Remaining levers are bytes, not scheduling:** fewer loads (axis F: the cache policy) or smaller transfers.
+
 ## Diagnostics behind each step
 
 - **Why #2 and #3 (from the profiled gpu6 run, 200 prompts, mean per prompt):** 16.2 s total = CPU expert math 6.5 s + staging copies 2.7 s + exposed load wait 2.2 s + predictor lookup 1.3 s (prefetch on) + rest (per-token loop, hooks, attention).
@@ -91,6 +115,7 @@ Findings:
 | #2 gpu6 grouped: timing (100) | done |
 | #4/#5: GPU gate (passed), top-8 and top-1 timing (100) | done |
 | #6 pinned: GPU gate (passed), top-8 timing (100) | done |
+| #7 deferred / guard / 0.95 screening (10 prompts) | done |
 | Profiled runs (I/O + memory) for #2–#6 | to do, after timing: `benchmark_profiled.py --reference-dir <timing dir>` |
 | Resume any run to 200 prompts | optional: same command without `--max-cells` |
 

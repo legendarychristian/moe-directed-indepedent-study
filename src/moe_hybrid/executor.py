@@ -94,6 +94,9 @@ def make_hybrid_forward(cache, get_stats):
                 stats["cpu_exec"] += n
             values[token_idx, rank_idx] = value
 
+        # This layer's demand loads are enqueued; now the next layer's prefetches.
+        cache.flush_prefetches()
+
         # Weighted sum in rank order, the same accumulation order as the per-token loop.
         output = torch.zeros_like(hidden_states)
         weights = top_k_weights.to(hidden_states.dtype)

@@ -26,6 +26,8 @@ class HybridMoE:
         alpha=0.5,
         prefetch_topk=1,
         pin_experts=False,
+        defer_prefetch=False,
+        prefetch_guard=False,
     ):
         if not 1 <= prefetch_topk <= 8:
             raise ValueError("prefetch_topk must be in 1..8")
@@ -39,7 +41,8 @@ class HybridMoE:
         )
 
         self.cache = SharedCache(
-            self.blocks, capacity=capacity, alpha=alpha
+            self.blocks, capacity=capacity, alpha=alpha,
+            defer_prefetch=defer_prefetch, prefetch_guard=prefetch_guard,
         )
         self.predictor = ExpertMapPredictor(history_path, device="cuda")
         self.observed = {}
@@ -186,6 +189,7 @@ class HybridMoE:
             "gpu_exec": self.stats["gpu_exec"],
             "cpu_exec": self.stats["cpu_exec"],
             "staging_ms": self.cache.staging_ms,
+            "guard_skips": self.cache.guard_skips,
         }
 
     def close(self):

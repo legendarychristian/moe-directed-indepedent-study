@@ -79,6 +79,7 @@ def write_case(case_dir, engine, prompt, args, cap, method, history_sha, env):
             "predictor": method, "history": args.history,
             "threshold": args.threshold, "alpha": args.alpha,
             "prefetch_topk": args.prefetch_topk, "pin_experts": args.pin_experts,
+            "defer_prefetch": args.defer_prefetch, "prefetch_guard": args.prefetch_guard,
             "tokens": args.tokens, "warmup_pairs": 0,
             "measured_pairs": args.measured_pairs, "seed": args.seed,
             "output_dir": str(case_dir),
@@ -117,6 +118,10 @@ def main():
                    help="experts prefetched per accepted prediction (default 1, the original design)")
     p.add_argument("--pin-experts", action="store_true",
                    help="pin CPU expert weights once and copy them directly (no staging buffers)")
+    p.add_argument("--defer-prefetch", action="store_true",
+                   help="enqueue prefetches after the layer's demand loads, not before them")
+    p.add_argument("--prefetch-guard", action="store_true",
+                   help="skip a prefetch whose eviction victim has a higher MRS score")
     p.add_argument("--max-cells", type=int, default=0, help="0 = all remaining; otherwise first N pending cases")
     p.add_argument("--cache-sizes", type=int, nargs="+", default=[4, 16, 32])
     p.add_argument("--predictors", nargs="+", choices=["nn", "mean"], default=["nn", "mean"])
@@ -171,12 +176,16 @@ def main():
         record["prefetch_topk"] = a.prefetch_topk
     if a.pin_experts:  # absent = False, same compatibility rule
         record["pin_experts"] = True
+    for k in ("defer_prefetch", "prefetch_guard"):  # absent = False, same rule
+        if getattr(a, k):
+            record[k] = True
     plan_path = out / "matrix_plan.json"
     if plan_path.exists():
         old = json.loads(plan_path.read_text())
         for k in ("protocol", "prompt_manifest_sha256", "history_sha256", "git_commit",
                   "tokens", "measured_pairs", "warmup_pairs_per_configuration",
-                  "threshold", "alpha", "seed", "model", "cells", "prefetch_topk", "pin_experts"):
+                  "threshold", "alpha", "seed", "model", "cells", "prefetch_topk", "pin_experts",
+                  "defer_prefetch", "prefetch_guard"):
             if old.get(k) != record.get(k):
                 raise RuntimeError(f"Output dir contains incompatible results ({k}); use another --output-dir")
     else:
@@ -203,7 +212,8 @@ def main():
         print(f"Loading model ONCE for cache={cap}, predictor={method} ...", flush=True)
         engine = HybridMoE(model_id=a.model, capacity=cap, predictor_method=method,
                            history_path=a.history, threshold=a.threshold, alpha=a.alpha,
-                           prefetch_topk=a.prefetch_topk, pin_experts=a.pin_experts)
+                           prefetch_topk=a.prefetch_topk, pin_experts=a.pin_experts,
+                           defer_prefetch=a.defer_prefetch, prefetch_guard=a.prefetch_guard)
         try:
             # One unrecorded warmup per loaded configuration, not per prompt.
             for _ in range(a.warmup_pairs_per_config):

@@ -10,8 +10,13 @@ PROFILE_TRANSFERS = os.getenv("MOE_PROFILE_TRANSFERS", "0") == "1"
 
 
 class SharedCache:
-    def __init__(self, blocks, capacity=4, alpha=0.5):
+    def __init__(self, blocks, capacity=4, alpha=0.5, defer_prefetch=False, prefetch_guard=False):
         self.blocks = blocks
+        # defer_prefetch: queue prefetches until the current layer's demand loads are
+        # enqueued (flush_prefetches), so they don't sit ahead of them on the copy stream.
+        # prefetch_guard: skip a prefetch whose victim has a higher MRS score than it.
+        self.defer_prefetch = defer_prefetch
+        self.prefetch_guard = prefetch_guard
         self.capacity = capacity
         self.alpha = alpha
         self.copy_stream = torch.cuda.Stream()
@@ -56,6 +61,8 @@ class SharedCache:
         self.host_enqueue_ms = 0.0
         self.copy_events = []
         self.load_wait_events = []
+        self.pending_prefetches = []
+        self.guard_skips = 0
 
     def update_mrs(self, layer_id, probabilities):
         """MRS update from the layer's token-mean routing probabilities (CPU, fp32)."""
@@ -67,26 +74,31 @@ class SharedCache:
             + (1 - self.alpha) * self.priorities[layer_id]
         )
 
+    def _victim(self):
+        # Soft protection: evict an already-used entry first.
+        candidates = [
+            k for k, entry in self.entries.items()
+            if entry["source"] != "prefetch"
+        ]
+        if not candidates:
+            candidates = list(self.entries)
+        return min(candidates, key=lambda k: self.priorities[k])
+
     def insert(self, key, source):
         if key in self.entries:
             return self.entries[key]
 
         if not self.free_slots:
             # Soft protection: evict an already-used entry first.
-            candidates = [
-                k for k, entry in self.entries.items()
-                if entry["source"] != "prefetch"
-            ]
-            if not candidates:
-                candidates = list(self.entries)
-            victim = min(candidates, key=lambda k: self.priorities[k])
-            old = self.entries.pop(victim)
+            old = self.entries.pop(self._victim())
 
-            # Do not overwrite pinned staging memory while DMA is in flight.
-            evict_start = time.perf_counter() if PROFILE_TRANSFERS else None
-            old["ready"].synchronize()
-            if PROFILE_TRANSFERS:
-                self.eviction_wait_ms += (time.perf_counter() - evict_start) * 1000
+            # Do not overwrite pinned staging memory while DMA is in flight. Direct copies
+            # have no staging buffer; freed GPU memory is reused in copy-stream order.
+            if not self.direct:
+                evict_start = time.perf_counter() if PROFILE_TRANSFERS else None
+                old["ready"].synchronize()
+                if PROFILE_TRANSFERS:
+                    self.eviction_wait_ms += (time.perf_counter() - evict_start) * 1000
             if old["source"] == "prefetch":
                 self.wasted_prefetches += 1
             self.free_slots.append(old["slot"])
@@ -148,8 +160,25 @@ class SharedCache:
         return entry
 
     def prefetch(self, key):
-        if key not in self.entries:
-            self.insert(key, "prefetch")
+        if self.defer_prefetch:
+            self.pending_prefetches.append(key)
+        else:
+            self._prefetch_now(key)
+
+    def flush_prefetches(self):
+        """Issue deferred prefetches (called after a layer's demand loads are enqueued)."""
+        pending, self.pending_prefetches = self.pending_prefetches, []
+        for key in pending:
+            self._prefetch_now(key)
+
+    def _prefetch_now(self, key):
+        if key in self.entries:
+            return
+        if self.prefetch_guard and not self.free_slots:
+            if self.priorities[self._victim()] > self.priorities[key]:
+                self.guard_skips += 1
+                return
+        self.insert(key, "prefetch")
 
     def demand(self, key, accesses=1):
         """Weights for `key` on the GPU, for `accesses` (token, rank) pairs at once.
