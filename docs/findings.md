@@ -30,9 +30,12 @@ Every figure and number below is produced by [`make_figures.py`](make_figures.py
 **Baseline (Activity 2).** Each of the 16 layers keeps its own 8 most recently used experts on the GPU. Anything else
 is copied over when needed. No prediction.
 
-**Our system.** One shared pool of 128 GPU slots across all layers. When it needs room, it evicts the expert the
-model has been relying on least, judged by a running average of the router's scores. A predictor looks up similar
-past prompts to guess the next layer's experts and fetch them early.
+**Our system.** Two parts:
+- **An MRS cache.** MRS stands for most-relevant score. It is one shared pool of 128 GPU slots across all layers. When
+  it needs room, it evicts the expert the model has been relying on least, judged by a running average of the
+  router's scores (details [below](#how-the-mrs-cache-decides-what-to-keep)).
+- **An expert-map predictor.** It looks up similar past prompts to guess the next layer's experts and fetch them
+  early.
 
 Every expert is 12 MiB. Copying one across PCIe takes about 0.47 ms, and a single token touches 8 experts in each of
 16 layers. Most of this project is about that copy.
@@ -166,6 +169,22 @@ cache already has the expert 48.5% of the time, compared with 41.6% for the base
 
 #1 sends 2 of every 8 experts straight to the CPU, so they never reach the cache. In #8b, experts computed on the CPU
 are counted as misses to keep the rate comparable.
+
+### How the MRS cache decides what to keep
+
+Every expert, on the GPU or not, carries a score. Each time a layer runs, the router gives each of its 64 experts a
+probability. The cache takes the 16 highest and blends them into those experts' scores, giving the newest reading
+and the old score equal weight (alpha = 0.5). The other 48 experts' scores halve. When a slot is needed, the expert
+with the lowest score in any layer is evicted.
+
+This differs from the baseline's LRU in two ways:
+- **It ranks by how much the router wants an expert, not only by how recently it ran.** An expert used once in a
+  passing moment scores lower than one the router keeps choosing with high probability.
+- **The 128 slots are shared across layers.** A layer whose routing jumps around can hold more than 8 experts,
+  and a layer that keeps reusing the same few can hold fewer. The baseline fixes every layer at 8.
+
+The same score also drives the final version: in #8b, the misses with the highest MRS scores are the third that
+still get copied to the GPU, so the cache keeps learning while the rest run on the CPU.
 
 ## I/O overhead: less than half the data crosses PCIe
 
