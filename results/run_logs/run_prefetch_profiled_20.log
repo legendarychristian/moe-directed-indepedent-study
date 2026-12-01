@@ -1,0 +1,67 @@
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.57it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 143.73it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 156.45it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 161.90it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 164.61it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 167.63it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.35it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 170.81it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 172.79it/s]
+  Warmup prefetch=False
+  Warmup prefetch=True
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[1/200] robust_001/cache128/nn: OFF=3.424s ON=3.639s delta=+6.27%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[2/200] robust_002/cache128/nn: OFF=3.233s ON=3.800s delta=+17.55%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[3/200] robust_003/cache128/nn: OFF=3.641s ON=3.812s delta=+4.69%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[4/200] robust_004/cache128/nn: OFF=3.444s ON=3.877s delta=+12.55%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[5/200] robust_005/cache128/nn: OFF=3.529s ON=3.911s delta=+10.83%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[6/200] robust_006/cache128/nn: OFF=3.574s ON=3.742s delta=+4.71%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[7/200] robust_007/cache128/nn: OFF=3.270s ON=3.666s delta=+12.08%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[8/200] robust_008/cache128/nn: OFF=3.403s ON=3.776s delta=+10.96%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[9/200] robust_009/cache128/nn: OFF=3.365s ON=3.698s delta=+9.92%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[10/200] robust_010/cache128/nn: OFF=3.583s ON=3.685s delta=+2.83%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[11/200] robust_011/cache128/nn: OFF=3.268s ON=3.690s delta=+12.91%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[12/200] robust_012/cache128/nn: OFF=3.569s ON=3.724s delta=+4.34%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[13/200] robust_013/cache128/nn: OFF=3.457s ON=3.781s delta=+9.37%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[14/200] robust_014/cache128/nn: OFF=3.377s ON=3.632s delta=+7.53%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[15/200] robust_015/cache128/nn: OFF=3.411s ON=3.550s delta=+4.09%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[16/200] robust_016/cache128/nn: OFF=3.495s ON=3.659s delta=+4.71%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[17/200] robust_017/cache128/nn: OFF=3.638s ON=3.806s delta=+4.63%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[18/200] robust_018/cache128/nn: OFF=3.178s ON=3.532s delta=+11.13%
+  Profiling nn: prefetch=False
+  Profiling nn: prefetch=True
+[19/200] robust_019/cache128/nn: OFF=3.518s ON=3.664s delta=+4.14%
+  Profiling nn: prefetch=True
+  Profiling nn: prefetch=False
+[20/200] robust_020/cache128/nn: OFF=3.374s ON=3.793s delta=+12.43%
+Completed 20/200 cases under results/final_gpu8pin_top8_nn_c128_t64_profiled_v1
+Partial run; repeat the same command to resume.

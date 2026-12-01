@@ -32,7 +32,7 @@ RTX 3090 (PCIe 4). Mean per prompt, prefetch off:
 | *No offloading (all experts on GPU), for reference* | 0.03 s | 102 tok/s | 0.65 s | — |
 
 #8b's teacher-forced top-1 agreement with gpu8 is 99.1%. Every disagreement is at an exact bf16 tie.
-**[`docs/optimization_log.md`](docs/optimization_log.md) is the full record**: every iteration (#1–#8), the
+**[`docs/findings.md`](docs/findings.md) is the short write-up with charts** (regenerate them with `docs/make_figures.py`). **[`docs/optimization_log.md`](docs/optimization_log.md) is the full record**: every iteration (#1–#8), the
 axis each one targets, all result tables, diagnostics, the quality check, and ideas tried, rejected
 and not yet tried.
 
@@ -50,6 +50,7 @@ tests/
 data/prompts/            robust_eval_200_v1.jsonl (evaluation), history_train_diverse_200_v1.jsonl (history)
 data/routing/diverse_scaling/history_200.pt   predictor history (200 prompts × 64 steps × 16 layers × 64)
 results/                 every run in the optimization log; results/run_logs/ holds the original run scripts and logs
+docs/findings.md, docs/make_figures.py, docs/figures/   write-up, chart script, generated charts + summary CSVs
 docs/optimization_log.md
 ```
 
