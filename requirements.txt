@@ -1,4 +1,4 @@
-torch
+torch==2.15.0
 transformers==5.23.0
 accelerate==1.15.0
 safetensors==0.8.0

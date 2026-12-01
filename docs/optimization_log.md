@@ -7,6 +7,9 @@ Running record of each change to the study system, the axis it improves, whether
 it changes cache decisions, and its measured effect. Update the results table
 from the run directories with `baseline-moe-system/speed_table.py` (command at the end).
 
+**Summary:** the study system went from 3.0× slower than the LRU baseline (13.53 s vs 4.44 s per prompt, #1)
+to 1.74× faster (2.55 s, #8b), on the same 100 prompts and the same 128-expert GPU budget.
+
 ## Fixed setup (all rows)
 
 | | |
@@ -143,20 +146,53 @@ The free-running divergence (5/10 prompts) is these tie flips followed by diverg
 - **Why #6 (gpu8 timing run, first 50 prompts):** 7.38 s total, of which **staging 3.26 s (44%)**; 5,953 expert loads vs the baseline's 6,744 (MRS needs 12% fewer loads, hit rate 0.484 vs ~0.41). The gap to the baseline (2.9 s) is about the staging time.
 - **Cache efficiency (profiled, 200 prompts, gpu6 vs baseline):** study moves 61 GB/prompt vs 85 GB (−28%), hit rate 0.446 vs 0.413; GPU peak allocated equal (2.41 GiB).
 
-## Runs: done / running / to do
+## Where the remaining time goes (after #8b)
 
-| Run | Status |
+No-offload floor, measured the same way (all 1,024 experts resident on the GPU, HF native, first 10 prompts):
+**0.65 s per prompt** (TTFT 0.03 s, 102 tok/s). #8b is 2.55 s, so offloading still costs about 1.9 s per prompt:
+
+| | #8b | No offload | Gap |
+|---|---|---|---|
+| TTFT | 0.40 s | 0.03 s | ~0.37 s, mostly ~800 expert copies during prefill |
+| Decode per token | 34 ms | 10 ms | ~24 ms: ~11 ms expert copies + CPU experts (in parallel), ~13 ms estimated host overhead (about 3 host↔GPU syncs per layer) |
+
+The 11 ms / 13 ms split is an estimate from the counters, not a profile.
+
+## Ideas: tried, rejected, and not yet tried
+
+| Idea | Status | Outcome or reasoning |
+|---|---|---|
+| Grouped executor (#2) | done | TTFT 3.35 → 2.02 s |
+| All 8 experts on GPU, gpu8 (#3) | done | 12.10 → 7.35 s |
+| Host-overhead fixes (#4) | done | Prefetch cost on gpu8 +1.48 → +0.18 s |
+| Top-8 prefetch (#5) | done | 94% of prefetches used, but they evict needed experts: loads 5,945 → 6,437, net slower |
+| Top-4 prefetch | not run | Copies were serialized with demand loads, so the best case was a tie with no prefetch; superseded by #7 |
+| Pinned experts (#6) | done | Removed 3.2 s of staging copies; first configuration faster than the baseline |
+| Prefetch after demand loads + MRS eviction guard (#7) | done, no gain | Decode is PCIe-bound with ~1 ms per layer to overlap; guard blocks 90% of prefetches |
+| Lower prefetch threshold 0.95 (#7) | done, no gain | More prefetches, still no net gain |
+| One index upload per layer (#8a) | done | 3.81 → 3.33 s, identical decisions |
+| Uncached decode experts on CPU, misscpu (#8b) | done | 3.33 → 2.55 s; GPU share 0.34 best of 0.2 / 0.34 / 0.5 |
+| CPU expert math in fp32 instead of bf16 | rejected | Slower (0.8 ms vs 0.22 ms per expert) and no closer to gpu8 (98.3% vs 99.1% top-1) |
+| Merge the 3 per-layer syncs into 1 | not tried | Est. 0.1–0.3 s/prompt; does not change cache decisions, so it is gateable |
+| misscpu during prefill for experts with few tokens | not tried | Est. TTFT 0.40 → ~0.2 s |
+| Per-layer adaptive GPU/CPU split of misses | not tried | Est. 0.05–0.1 s |
+| MRS policy tuning (alpha, top-16 cutoff) | not tried | Research axis F; each 1% fewer loads ≈ 0.03 s before #8b, less after |
+| fp8/int8 copies of CPU experts | rejected | Halves copy time but approximates the model and adds a new component |
+| CUDA graphs / torch.compile | rejected | Would attack the 10 ms/token floor, but changes how the model runs (new structure) |
+| Larger GPU expert budget | out of scope | Changes the experiment; a 3090 could hold all 1,024 experts (12 GiB), so 128 simulates a smaller GPU |
+| Profiled runs (I/O + memory) for #2–#8 | not run | Only the original gpu6 system (#1) and the baseline have profiled I/O and memory numbers |
+
+## Code version for each row
+
+| Rows | How to reproduce |
 |---|---|
-| Baseline (200 prompts, profiled schema) | done |
-| #1 gpu6 old loop: timing + profiled (200) | done |
-| #3 gpu8 grouped: timing (100) | done |
-| #2 gpu6 grouped: timing (100) | done |
-| #4/#5: GPU gate (passed), top-8 and top-1 timing (100) | done |
-| #6 pinned: GPU gate (passed), top-8 timing (100) | done |
-| #7 deferred / guard / 0.95 screening (10 prompts) | done |
-| #8 screening (10 prompts), quality check, #8a and #8b 0.34 confirmation (100 prompts, `_v2` dirs) | done |
-| Profiled runs (I/O + memory) for #2–#6 | to do, after timing: `benchmark_profiled.py --reference-dir <timing dir>` |
-| Resume any run to 200 prompts | optional: same command without `--max-cells` |
+| #8a, #8b | Current `HEAD` (see README) |
+| #7 | `HEAD` with `--defer-prefetch` / `--prefetch-guard` (includes the #8a index fix, so timings run ~0.5 s lower than recorded) |
+| #4, #5, #6 | Commit `28d3187` (`--prefetch-topk`, `--pin-experts`) |
+| #1–#3 | Recorded results only: they ran on uncommitted intermediate code. #1 is the original per-token loop (based on `22e8b16`) |
+
+The run scripts and logs are kept in `results/run_logs/` as a record. Some of them swap in code from a
+session scratchpad, so they do not run as-is; the README's commands are the replicable versions.
 
 ## Regenerate the results table
 
@@ -183,5 +219,5 @@ Refresh the dashboard's numbers after a run finishes:
 cd baseline-moe-system && python3 export_dashboard_data.py --prompts 100   # writes results/dashboard/*.json
 ```
 
-Then upload `results/dashboard/speed.json` to the dashboard (replacing the "Speed per configuration" file).
+Then upload `results/dashboard/speed.json` (and `iterations.json` if it changed) to the dashboard.
 

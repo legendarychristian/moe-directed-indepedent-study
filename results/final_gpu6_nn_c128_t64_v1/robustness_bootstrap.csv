@@ -1,0 +1,2 @@
+cache_size,predictor,n_prompts,median_change_pct,median_ci_low,median_ci_high,mean_change_pct,mean_ci_low,mean_ci_high,prompts_faster
+128,nn,200,10.118753360412125,9.913070640570364,10.503552963249497,9.357098634038547,7.831125009172739,10.928949035348756,11

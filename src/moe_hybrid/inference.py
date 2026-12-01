@@ -19,7 +19,7 @@ class HybridMoE:
     def __init__(
         self,
         model_id="allenai/OLMoE-1B-7B-0924-Instruct",
-        history_path="step7b_history.pt",
+        history_path="data/routing/diverse_scaling/history_200.pt",
         capacity=32,
         predictor_method="nn",
         threshold=0.98,

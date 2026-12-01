@@ -1,0 +1,1426 @@
+{
+  "protocol": "persistent-moe-robustness-v1",
+  "scheduler": "gpu8",
+  "prompt_manifest": "data/prompts/robust_eval_200_v1.jsonl",
+  "prompt_manifest_sha256": "4726b2d8f4b1e4ff6b8039ad51d2bf07f7317cb161a40da08096567fe5fbba32",
+  "history_file": "data/routing/diverse_scaling/history_200.pt",
+  "history_sha256": "620708e915fdc583f1068baade5752e5d329a813477f0c13c05b849f49fc898a",
+  "git_commit": "22e8b162297641e7cb4fc6cd51b09812700a48e2",
+  "tokens": 64,
+  "warmup_pairs": 0,
+  "warmup_pairs_per_configuration": 1,
+  "measured_pairs": 1,
+  "threshold": 0.98,
+  "alpha": 0.5,
+  "seed": 42,
+  "expected_prompts": 200,
+  "cache_sizes": [
+    128
+  ],
+  "predictors": [
+    "nn"
+  ],
+  "model": "allenai/OLMoE-1B-7B-0924-Instruct",
+  "cells": [
+    {
+      "id": "robust_001",
+      "prompt": "How do surfactants help soap remove oily dirt? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_001/cache128/nn"
+    },
+    {
+      "id": "robust_002",
+      "prompt": "What happens when a DNS cache contains a stale address? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_002/cache128/nn"
+    },
+    {
+      "id": "robust_003",
+      "prompt": "Why do invasive species sometimes spread rapidly? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_003/cache128/nn"
+    },
+    {
+      "id": "robust_004",
+      "prompt": "Why does seawater become denser as it cools or becomes saltier? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_004/cache128/nn"
+    },
+    {
+      "id": "robust_005",
+      "prompt": "What causes a metal to become brittle at low temperatures? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_005/cache128/nn"
+    },
+    {
+      "id": "robust_006",
+      "prompt": "What factors determine the efficiency of an internal combustion engine? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_006/cache128/nn"
+    },
+    {
+      "id": "robust_007",
+      "prompt": "What distinguishes laminar from turbulent fluid flow? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_007/cache128/nn"
+    },
+    {
+      "id": "robust_008",
+      "prompt": "How does a database recover after a partial disk write? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_008/cache128/nn"
+    },
+    {
+      "id": "robust_009",
+      "prompt": "Why is genetic diversity important for a species facing disease? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_009/cache128/nn"
+    },
+    {
+      "id": "robust_010",
+      "prompt": "How do kidneys help maintain a stable internal environment? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_010/cache128/nn"
+    },
+    {
+      "id": "robust_011",
+      "prompt": "How do log-structured merge trees handle high write rates? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_011/cache128/nn"
+    },
+    {
+      "id": "robust_012",
+      "prompt": "Why do plants close their stomata during drought? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_012/cache128/nn"
+    },
+    {
+      "id": "robust_013",
+      "prompt": "How does a mechanical differential distribute torque to wheels? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_013/cache128/nn"
+    },
+    {
+      "id": "robust_014",
+      "prompt": "How does chromatography separate molecules in a mixture? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_014/cache128/nn"
+    },
+    {
+      "id": "robust_015",
+      "prompt": "How does a union-find structure track connected components? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_015/cache128/nn"
+    },
+    {
+      "id": "robust_016",
+      "prompt": "How does a gyroscope resist changes in its orientation? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_016/cache128/nn"
+    },
+    {
+      "id": "robust_017",
+      "prompt": "How did urban sanitation systems change life in growing cities? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_017/cache128/nn"
+    },
+    {
+      "id": "robust_018",
+      "prompt": "What makes an algorithm asymptotically efficient but slow in practice? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_018/cache128/nn"
+    },
+    {
+      "id": "robust_019",
+      "prompt": "Why do modern networks use congestion control rather than fixed sending rates? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_019/cache128/nn"
+    },
+    {
+      "id": "robust_020",
+      "prompt": "Why does pressure affect the boiling point of a liquid? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_020/cache128/nn"
+    },
+    {
+      "id": "robust_021",
+      "prompt": "How do retransmission timers affect reliability and latency? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_021/cache128/nn"
+    },
+    {
+      "id": "robust_022",
+      "prompt": "Why are NUMA memory accesses sometimes slower than local accesses? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_022/cache128/nn"
+    },
+    {
+      "id": "robust_023",
+      "prompt": "What causes antibiotic resistance to spread through bacteria? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_023/cache128/nn"
+    },
+    {
+      "id": "robust_024",
+      "prompt": "How does groundwater move through porous rock? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_024/cache128/nn"
+    },
+    {
+      "id": "robust_025",
+      "prompt": "Why do some animals enter hibernation during winter? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_025/cache128/nn"
+    },
+    {
+      "id": "robust_026",
+      "prompt": "Why do lock-free data structures still require careful memory ordering? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_026/cache128/nn"
+    },
+    {
+      "id": "robust_027",
+      "prompt": "What determines the formation of different cloud types? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_027/cache128/nn"
+    },
+    {
+      "id": "robust_028",
+      "prompt": "How did refrigeration transform food distribution and city life? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_028/cache128/nn"
+    },
+    {
+      "id": "robust_029",
+      "prompt": "Why do some reactions release heat while others absorb it? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_029/cache128/nn"
+    },
+    {
+      "id": "robust_030",
+      "prompt": "Why have societies developed different systems of measurement? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_030/cache128/nn"
+    },
+    {
+      "id": "robust_031",
+      "prompt": "How do ecosystems recover after a wildfire? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_031/cache128/nn"
+    },
+    {
+      "id": "robust_032",
+      "prompt": "Why can false sharing reduce performance in multithreaded programs? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_032/cache128/nn"
+    },
+    {
+      "id": "robust_033",
+      "prompt": "What causes a market to have a shortage at a regulated price? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_033/cache128/nn"
+    },
+    {
+      "id": "robust_034",
+      "prompt": "Why can public goods be undersupplied by private markets? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_034/cache128/nn"
+    },
+    {
+      "id": "robust_035",
+      "prompt": "Why do tall buildings need to account for wind-induced vibration? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_035/cache128/nn"
+    },
+    {
+      "id": "robust_036",
+      "prompt": "What role do fungi play in recycling nutrients in forests? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_036/cache128/nn"
+    },
+    {
+      "id": "robust_037",
+      "prompt": "Why can poorly chosen indexes slow down write-heavy workloads? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_037/cache128/nn"
+    },
+    {
+      "id": "robust_038",
+      "prompt": "What causes tectonic plates to move over geologic time? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_038/cache128/nn"
+    },
+    {
+      "id": "robust_039",
+      "prompt": "What does amortized analysis tell us about dynamic arrays? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_039/cache128/nn"
+    },
+    {
+      "id": "robust_040",
+      "prompt": "What happens when a processor encounters a branch misprediction? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_040/cache128/nn"
+    },
+    {
+      "id": "robust_041",
+      "prompt": "Why do economists distinguish correlation from causation? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_041/cache128/nn"
+    },
+    {
+      "id": "robust_042",
+      "prompt": "How do cells regulate which genes are expressed? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_042/cache128/nn"
+    },
+    {
+      "id": "robust_043",
+      "prompt": "Why can two forms of carbon have very different properties? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_043/cache128/nn"
+    },
+    {
+      "id": "robust_044",
+      "prompt": "What were the main challenges of constructing ancient aqueducts? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_044/cache128/nn"
+    },
+    {
+      "id": "robust_045",
+      "prompt": "How do skip lists provide efficient ordered operations? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_045/cache128/nn"
+    },
+    {
+      "id": "robust_046",
+      "prompt": "How do phase diagrams guide the processing of engineering materials? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_046/cache128/nn"
+    },
+    {
+      "id": "robust_047",
+      "prompt": "How does regenerative braking recover energy in an electric vehicle? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_047/cache128/nn"
+    },
+    {
+      "id": "robust_048",
+      "prompt": "How does TCP recover after packets are lost during a file transfer? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_048/cache128/nn"
+    },
+    {
+      "id": "robust_049",
+      "prompt": "What is the role of mitochondria in eukaryotic cells? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_049/cache128/nn"
+    },
+    {
+      "id": "robust_050",
+      "prompt": "How does a catalyst change the rate of a chemical reaction? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_050/cache128/nn"
+    },
+    {
+      "id": "robust_051",
+      "prompt": "What trade-offs arise between normalized and denormalized schemas? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_051/cache128/nn"
+    },
+    {
+      "id": "robust_052",
+      "prompt": "Why might a distributed database use quorum reads and writes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_052/cache128/nn"
+    },
+    {
+      "id": "robust_053",
+      "prompt": "How do coral polyps obtain energy from symbiotic organisms? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_053/cache128/nn"
+    },
+    {
+      "id": "robust_054",
+      "prompt": "Why does the round-trip time matter for interactive applications? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_054/cache128/nn"
+    },
+    {
+      "id": "robust_055",
+      "prompt": "How does an operating system handle a page fault from start to finish? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_055/cache128/nn"
+    },
+    {
+      "id": "robust_056",
+      "prompt": "How does sharding distribute a table across servers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_056/cache128/nn"
+    },
+    {
+      "id": "robust_057",
+      "prompt": "Why do companies use price discrimination across customer groups? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_057/cache128/nn"
+    },
+    {
+      "id": "robust_058",
+      "prompt": "What is the difference between process isolation and container isolation? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_058/cache128/nn"
+    },
+    {
+      "id": "robust_059",
+      "prompt": "How do predators influence the structure of an ecosystem? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_059/cache128/nn"
+    },
+    {
+      "id": "robust_060",
+      "prompt": "How do shock absorbers dissipate energy in a vehicle? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_060/cache128/nn"
+    },
+    {
+      "id": "robust_061",
+      "prompt": "What is the practical difference between a router and an Ethernet switch? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_061/cache128/nn"
+    },
+    {
+      "id": "robust_062",
+      "prompt": "Why did many cities historically develop beside navigable rivers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_062/cache128/nn"
+    },
+    {
+      "id": "robust_063",
+      "prompt": "How do antennas convert electrical signals into radio waves? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_063/cache128/nn"
+    },
+    {
+      "id": "robust_064",
+      "prompt": "Why can excessive context switching reduce application throughput? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_064/cache128/nn"
+    },
+    {
+      "id": "robust_065",
+      "prompt": "When does a hash map outperform a balanced search tree? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_065/cache128/nn"
+    },
+    {
+      "id": "robust_066",
+      "prompt": "How do replicas maintain consistency after the leader fails? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_066/cache128/nn"
+    },
+    {
+      "id": "robust_067",
+      "prompt": "How did photography change the documentation of historical events? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_067/cache128/nn"
+    },
+    {
+      "id": "robust_068",
+      "prompt": "What causes head-of-line blocking in network protocols? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_068/cache128/nn"
+    },
+    {
+      "id": "robust_069",
+      "prompt": "What determines how quickly a wound heals? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_069/cache128/nn"
+    },
+    {
+      "id": "robust_070",
+      "prompt": "How do approximate nearest-neighbor indexes speed up vector search? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_070/cache128/nn"
+    },
+    {
+      "id": "robust_071",
+      "prompt": "What role did maritime trade routes play in cultural exchange? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_071/cache128/nn"
+    },
+    {
+      "id": "robust_072",
+      "prompt": "How did telegraph networks change communication before telephones? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_072/cache128/nn"
+    },
+    {
+      "id": "robust_073",
+      "prompt": "How does Dijkstra\u2019s algorithm find shortest paths in a weighted graph? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_073/cache128/nn"
+    },
+    {
+      "id": "robust_074",
+      "prompt": "How can a priority queue be implemented using a binary heap? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_074/cache128/nn"
+    },
+    {
+      "id": "robust_075",
+      "prompt": "How do database isolation levels change which anomalies are possible? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_075/cache128/nn"
+    },
+    {
+      "id": "robust_076",
+      "prompt": "How does a topological sort detect dependency cycles? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_076/cache128/nn"
+    },
+    {
+      "id": "robust_077",
+      "prompt": "How can reservoir sampling select items from a data stream? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_077/cache128/nn"
+    },
+    {
+      "id": "robust_078",
+      "prompt": "How can packet loss differ from packet reordering in its effects? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_078/cache128/nn"
+    },
+    {
+      "id": "robust_079",
+      "prompt": "What is the purpose of a database checkpoint? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_079/cache128/nn"
+    },
+    {
+      "id": "robust_080",
+      "prompt": "Why does the jet stream influence weather in the midlatitudes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_080/cache128/nn"
+    },
+    {
+      "id": "robust_081",
+      "prompt": "How do mountain ranges create rain shadows? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_081/cache128/nn"
+    },
+    {
+      "id": "robust_082",
+      "prompt": "How do microbes participate in the global nitrogen cycle? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_082/cache128/nn"
+    },
+    {
+      "id": "robust_083",
+      "prompt": "How does the immune system distinguish many pathogens? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_083/cache128/nn"
+    },
+    {
+      "id": "robust_084",
+      "prompt": "What are the trade-offs of a congestion charge for road use? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_084/cache128/nn"
+    },
+    {
+      "id": "robust_085",
+      "prompt": "How does a fuel cell generate electricity from chemical reactants? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_085/cache128/nn"
+    },
+    {
+      "id": "robust_086",
+      "prompt": "What causes a database transaction to deadlock? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_086/cache128/nn"
+    },
+    {
+      "id": "robust_087",
+      "prompt": "How do tries support efficient prefix queries? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_087/cache128/nn"
+    },
+    {
+      "id": "robust_088",
+      "prompt": "How does a recession typically affect household consumption? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_088/cache128/nn"
+    },
+    {
+      "id": "robust_089",
+      "prompt": "How does a solar cell convert light into electrical energy? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_089/cache128/nn"
+    },
+    {
+      "id": "robust_090",
+      "prompt": "What is the role of a disjoint-set structure in Kruskal\u2019s algorithm? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_090/cache128/nn"
+    },
+    {
+      "id": "robust_091",
+      "prompt": "Why do insurance markets face adverse selection? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_091/cache128/nn"
+    },
+    {
+      "id": "robust_092",
+      "prompt": "How do neurons transmit signals using electrical and chemical changes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_092/cache128/nn"
+    },
+    {
+      "id": "robust_093",
+      "prompt": "What makes superconducting materials useful in powerful magnets? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_093/cache128/nn"
+    },
+    {
+      "id": "robust_094",
+      "prompt": "How does multi-version concurrency control help readers and writers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_094/cache128/nn"
+    },
+    {
+      "id": "robust_095",
+      "prompt": "How does polymer cross-linking change the properties of rubber? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_095/cache128/nn"
+    },
+    {
+      "id": "robust_096",
+      "prompt": "How did cartography evolve as mapping instruments became more precise? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_096/cache128/nn"
+    },
+    {
+      "id": "robust_097",
+      "prompt": "Why did international standards become important for engineering? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_097/cache128/nn"
+    },
+    {
+      "id": "robust_098",
+      "prompt": "How does a CPU cache-coherence protocol coordinate multiple cores? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_098/cache128/nn"
+    },
+    {
+      "id": "robust_099",
+      "prompt": "How does service discovery work in a container cluster? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_099/cache128/nn"
+    },
+    {
+      "id": "robust_100",
+      "prompt": "How do central banks influence borrowing costs through interest rates? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_100/cache128/nn"
+    },
+    {
+      "id": "robust_101",
+      "prompt": "What trade-offs arise when choosing large versus small memory pages? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_101/cache128/nn"
+    },
+    {
+      "id": "robust_102",
+      "prompt": "How do batteries store energy through reversible chemical reactions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_102/cache128/nn"
+    },
+    {
+      "id": "robust_103",
+      "prompt": "What role does a reverse proxy play in a web application? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_103/cache128/nn"
+    },
+    {
+      "id": "robust_104",
+      "prompt": "How do aquatic animals extract dissolved oxygen from water? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_104/cache128/nn"
+    },
+    {
+      "id": "robust_105",
+      "prompt": "How does deforestation alter local water cycles? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_105/cache128/nn"
+    },
+    {
+      "id": "robust_106",
+      "prompt": "How does an anycast network direct users to nearby services? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_106/cache128/nn"
+    },
+    {
+      "id": "robust_107",
+      "prompt": "How does electroplating deposit a thin metal coating? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_107/cache128/nn"
+    },
+    {
+      "id": "robust_108",
+      "prompt": "What makes an alloy stronger than its pure constituent metals? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_108/cache128/nn"
+    },
+    {
+      "id": "robust_109",
+      "prompt": "How did advances in navigation change long-distance exploration? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_109/cache128/nn"
+    },
+    {
+      "id": "robust_110",
+      "prompt": "How do rivers carve meanders and floodplains? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_110/cache128/nn"
+    },
+    {
+      "id": "robust_111",
+      "prompt": "Why are ceramics often hard but prone to fracture? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_111/cache128/nn"
+    },
+    {
+      "id": "robust_112",
+      "prompt": "How do carbon taxes attempt to address pollution externalities? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_112/cache128/nn"
+    },
+    {
+      "id": "robust_113",
+      "prompt": "How does a network partition affect communication between data centers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_113/cache128/nn"
+    },
+    {
+      "id": "robust_114",
+      "prompt": "What mechanisms drive the seasonal monsoon? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_114/cache128/nn"
+    },
+    {
+      "id": "robust_115",
+      "prompt": "How does a file system journal help after an unexpected power loss? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_115/cache128/nn"
+    },
+    {
+      "id": "robust_116",
+      "prompt": "How did the printing press change the spread of ideas in Europe? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_116/cache128/nn"
+    },
+    {
+      "id": "robust_117",
+      "prompt": "Why does a heat pump move more heat than the electricity it consumes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_117/cache128/nn"
+    },
+    {
+      "id": "robust_118",
+      "prompt": "How does distillation separate a mixture of liquids? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_118/cache128/nn"
+    },
+    {
+      "id": "robust_119",
+      "prompt": "Why does dynamic programming avoid repeated computation? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_119/cache128/nn"
+    },
+    {
+      "id": "robust_120",
+      "prompt": "How do bond prices change when market interest rates rise? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_120/cache128/nn"
+    },
+    {
+      "id": "robust_121",
+      "prompt": "How are materialized views refreshed when source data changes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_121/cache128/nn"
+    },
+    {
+      "id": "robust_122",
+      "prompt": "What causes bufferbloat in a home internet connection? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_122/cache128/nn"
+    },
+    {
+      "id": "robust_123",
+      "prompt": "How do wetlands reduce flood damage downstream? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_123/cache128/nn"
+    },
+    {
+      "id": "robust_124",
+      "prompt": "Why might a monopoly produce less than a competitive market? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_124/cache128/nn"
+    },
+    {
+      "id": "robust_125",
+      "prompt": "How does a flywheel store energy and stabilize rotating machinery? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_125/cache128/nn"
+    },
+    {
+      "id": "robust_126",
+      "prompt": "Why do deserts experience large temperature changes between day and night? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_126/cache128/nn"
+    },
+    {
+      "id": "robust_127",
+      "prompt": "What is the difference between a clustered and a secondary index? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_127/cache128/nn"
+    },
+    {
+      "id": "robust_128",
+      "prompt": "What is the difference between ionic and covalent bonding? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_128/cache128/nn"
+    },
+    {
+      "id": "robust_129",
+      "prompt": "What are the risks of relying on a single supplier for a critical part? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_129/cache128/nn"
+    },
+    {
+      "id": "robust_130",
+      "prompt": "How does copy-on-write reduce memory overhead after a process forks? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_130/cache128/nn"
+    },
+    {
+      "id": "robust_131",
+      "prompt": "How do garbage collectors balance throughput against pause time? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_131/cache128/nn"
+    },
+    {
+      "id": "robust_132",
+      "prompt": "Why might a randomized algorithm outperform a deterministic one? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_132/cache128/nn"
+    },
+    {
+      "id": "robust_133",
+      "prompt": "How do glaciers shape valleys and transport sediment? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_133/cache128/nn"
+    },
+    {
+      "id": "robust_134",
+      "prompt": "How do load balancers distribute requests among healthy servers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_134/cache128/nn"
+    },
+    {
+      "id": "robust_135",
+      "prompt": "How does the path MTU influence packet fragmentation? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_135/cache128/nn"
+    },
+    {
+      "id": "robust_136",
+      "prompt": "How does natural selection change populations over generations? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_136/cache128/nn"
+    },
+    {
+      "id": "robust_137",
+      "prompt": "Why can a greedy algorithm fail to find an optimal solution? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_137/cache128/nn"
+    },
+    {
+      "id": "robust_138",
+      "prompt": "What makes an acid different from a base at the molecular level? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_138/cache128/nn"
+    },
+    {
+      "id": "robust_139",
+      "prompt": "How did the Industrial Revolution change the organization of work? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_139/cache128/nn"
+    },
+    {
+      "id": "robust_140",
+      "prompt": "How does activated carbon remove contaminants from water? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_140/cache128/nn"
+    },
+    {
+      "id": "robust_141",
+      "prompt": "How do ocean tides differ from storm-driven coastal surges? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_141/cache128/nn"
+    },
+    {
+      "id": "robust_142",
+      "prompt": "What makes asynchronous I/O useful for high-concurrency servers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_142/cache128/nn"
+    },
+    {
+      "id": "robust_143",
+      "prompt": "Why can a pressure wave travel faster than the fluid carrying it? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_143/cache128/nn"
+    },
+    {
+      "id": "robust_144",
+      "prompt": "How do condition variables coordinate producers and consumers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_144/cache128/nn"
+    },
+    {
+      "id": "robust_145",
+      "prompt": "How do columnar formats improve analytics on large datasets? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_145/cache128/nn"
+    },
+    {
+      "id": "robust_146",
+      "prompt": "How does HTTP/2 multiplex multiple requests over one connection? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_146/cache128/nn"
+    },
+    {
+      "id": "robust_147",
+      "prompt": "How do suspension bridges distribute forces along their cables? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_147/cache128/nn"
+    },
+    {
+      "id": "robust_148",
+      "prompt": "Why do some species migrate in response to seasonal changes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_148/cache128/nn"
+    },
+    {
+      "id": "robust_149",
+      "prompt": "What determines whether a substance dissolves in water? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_149/cache128/nn"
+    },
+    {
+      "id": "robust_150",
+      "prompt": "How does volcanic ash affect aviation and atmospheric conditions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_150/cache128/nn"
+    },
+    {
+      "id": "robust_151",
+      "prompt": "What is the difference between optimistic and pessimistic concurrency control? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_151/cache128/nn"
+    },
+    {
+      "id": "robust_152",
+      "prompt": "What are the benefits and risks of caching responses at the edge? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_152/cache128/nn"
+    },
+    {
+      "id": "robust_153",
+      "prompt": "What is the difference between weather forecasting and climate projection? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_153/cache128/nn"
+    },
+    {
+      "id": "robust_154",
+      "prompt": "How does compaction affect read and write amplification? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_154/cache128/nn"
+    },
+    {
+      "id": "robust_155",
+      "prompt": "Why did early societies develop systems of written accounting? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_155/cache128/nn"
+    },
+    {
+      "id": "robust_156",
+      "prompt": "Why are some coastlines more vulnerable to erosion? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_156/cache128/nn"
+    },
+    {
+      "id": "robust_157",
+      "prompt": "How does a query optimizer estimate the cost of a join? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_157/cache128/nn"
+    },
+    {
+      "id": "robust_158",
+      "prompt": "Why did some historical empires invest heavily in road networks? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_158/cache128/nn"
+    },
+    {
+      "id": "robust_159",
+      "prompt": "How does a refrigerator move heat from cold to warm surroundings? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_159/cache128/nn"
+    },
+    {
+      "id": "robust_160",
+      "prompt": "How did public libraries evolve as civic institutions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_160/cache128/nn"
+    },
+    {
+      "id": "robust_161",
+      "prompt": "Why is stable sorting important in multi-key data processing? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_161/cache128/nn"
+    },
+    {
+      "id": "robust_162",
+      "prompt": "How do write buffers affect storage performance and durability? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_162/cache128/nn"
+    },
+    {
+      "id": "robust_163",
+      "prompt": "What is the difference between breadth-first and depth-first graph search? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_163/cache128/nn"
+    },
+    {
+      "id": "robust_164",
+      "prompt": "How does imperfect information affect consumer decisions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_164/cache128/nn"
+    },
+    {
+      "id": "robust_165",
+      "prompt": "What determines the terminal velocity of a falling object? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_165/cache128/nn"
+    },
+    {
+      "id": "robust_166",
+      "prompt": "Why does increasing temperature often speed up chemical reactions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_166/cache128/nn"
+    },
+    {
+      "id": "robust_167",
+      "prompt": "How does consistent hashing reduce data movement when servers change? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_167/cache128/nn"
+    },
+    {
+      "id": "robust_168",
+      "prompt": "How can network effects create barriers to entry for competitors? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_168/cache128/nn"
+    },
+    {
+      "id": "robust_169",
+      "prompt": "How do operating systems decide which process runs next? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_169/cache128/nn"
+    },
+    {
+      "id": "robust_170",
+      "prompt": "How do urban surfaces contribute to the heat-island effect? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_170/cache128/nn"
+    },
+    {
+      "id": "robust_171",
+      "prompt": "Why do tropical cyclones weaken after moving over land? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_171/cache128/nn"
+    },
+    {
+      "id": "robust_172",
+      "prompt": "What makes a keystone species important to an ecosystem? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_172/cache128/nn"
+    },
+    {
+      "id": "robust_173",
+      "prompt": "What causes El Ni\u00f1o conditions in the tropical Pacific? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_173/cache128/nn"
+    },
+    {
+      "id": "robust_174",
+      "prompt": "Why can memory fragmentation affect long-running servers? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_174/cache128/nn"
+    },
+    {
+      "id": "robust_175",
+      "prompt": "What does snapshot isolation guarantee to concurrent transactions? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_175/cache128/nn"
+    },
+    {
+      "id": "robust_176",
+      "prompt": "How does a thermocouple measure temperature? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_176/cache128/nn"
+    },
+    {
+      "id": "robust_177",
+      "prompt": "Why can inflation affect borrowers and savers differently? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_177/cache128/nn"
+    },
+    {
+      "id": "robust_178",
+      "prompt": "What causes resonance in a mechanical structure? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_178/cache128/nn"
+    },
+    {
+      "id": "robust_179",
+      "prompt": "How do B-tree pages support range queries in relational databases? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_179/cache128/nn"
+    },
+    {
+      "id": "robust_180",
+      "prompt": "How does a progressive tax system affect marginal incentives? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_180/cache128/nn"
+    },
+    {
+      "id": "robust_181",
+      "prompt": "Why is UDP sometimes preferred for real-time communication? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_181/cache128/nn"
+    },
+    {
+      "id": "robust_182",
+      "prompt": "When is a suffix array useful for searching large texts? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_182/cache128/nn"
+    },
+    {
+      "id": "robust_183",
+      "prompt": "What was the impact of vaccination campaigns on public health history? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_183/cache128/nn"
+    },
+    {
+      "id": "robust_184",
+      "prompt": "What makes virtual memory useful beyond simply extending physical RAM? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_184/cache128/nn"
+    },
+    {
+      "id": "robust_185",
+      "prompt": "What is the difference between synchronous and asynchronous replication? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_185/cache128/nn"
+    },
+    {
+      "id": "robust_186",
+      "prompt": "How does a Bloom filter trade memory for false positives? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_186/cache128/nn"
+    },
+    {
+      "id": "robust_187",
+      "prompt": "What causes exchange rates to fluctuate over time? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_187/cache128/nn"
+    },
+    {
+      "id": "robust_188",
+      "prompt": "How does comparative advantage support international trade? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_188/cache128/nn"
+    },
+    {
+      "id": "robust_189",
+      "prompt": "What is the difference between nominal and real wage growth? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_189/cache128/nn"
+    },
+    {
+      "id": "robust_190",
+      "prompt": "Why did standardized time zones become necessary? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_190/cache128/nn"
+    },
+    {
+      "id": "robust_191",
+      "prompt": "How do supply chains respond to sudden demand shocks? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_191/cache128/nn"
+    },
+    {
+      "id": "robust_192",
+      "prompt": "How did railroads transform the movement of people and goods? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_192/cache128/nn"
+    },
+    {
+      "id": "robust_193",
+      "prompt": "How do CDNs reduce the latency of delivering web pages worldwide? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_193/cache128/nn"
+    },
+    {
+      "id": "robust_194",
+      "prompt": "Why do some database systems separate compute from storage? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_194/cache128/nn"
+    },
+    {
+      "id": "robust_195",
+      "prompt": "Why do turbine blades have carefully shaped profiles? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_195/cache128/nn"
+    },
+    {
+      "id": "robust_196",
+      "prompt": "Why does a transformer require a changing magnetic field? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_196/cache128/nn"
+    },
+    {
+      "id": "robust_197",
+      "prompt": "How does a distributed lock differ from an ordinary mutex? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_197/cache128/nn"
+    },
+    {
+      "id": "robust_198",
+      "prompt": "How do scientists reconstruct past temperatures from ice cores? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_198/cache128/nn"
+    },
+    {
+      "id": "robust_199",
+      "prompt": "Why do distributed systems use health checks and readiness probes? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_199/cache128/nn"
+    },
+    {
+      "id": "robust_200",
+      "prompt": "What role did apprenticeships play in preindustrial craftsmanship? Give a detailed explanation of about 200 words, with at least one concrete example.",
+      "cache_size": 128,
+      "predictor": "nn",
+      "case": "robust_200/cache128/nn"
+    }
+  ]
+}

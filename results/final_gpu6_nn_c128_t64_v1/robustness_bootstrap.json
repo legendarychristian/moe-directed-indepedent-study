@@ -1,0 +1,14 @@
+[
+  {
+    "cache_size": 128,
+    "predictor": "nn",
+    "n_prompts": 200,
+    "median_change_pct": 10.118753360412125,
+    "median_ci_low": 9.913070640570364,
+    "median_ci_high": 10.503552963249497,
+    "mean_change_pct": 9.357098634038547,
+    "mean_ci_low": 7.831125009172739,
+    "mean_ci_high": 10.928949035348756,
+    "prompts_faster": 11
+  }
+]

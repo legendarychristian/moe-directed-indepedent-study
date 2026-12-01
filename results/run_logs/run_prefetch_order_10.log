@@ -1,0 +1,46 @@
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.24it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 143.93it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 156.99it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 162.58it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 165.03it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 167.77it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.19it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 170.81it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 172.94it/s]
+[1/200] robust_001/cache128/nn: OFF=3.674s ON=3.917s delta=+6.60%
+[2/200] robust_002/cache128/nn: OFF=3.626s ON=3.925s delta=+8.25%
+[3/200] robust_003/cache128/nn: OFF=4.110s ON=4.354s delta=+5.95%
+[4/200] robust_004/cache128/nn: OFF=3.838s ON=4.155s delta=+8.25%
+[5/200] robust_005/cache128/nn: OFF=3.786s ON=4.220s delta=+11.47%
+[6/200] robust_006/cache128/nn: OFF=3.833s ON=4.038s delta=+5.35%
+[7/200] robust_007/cache128/nn: OFF=3.649s ON=3.862s delta=+5.83%
+[8/200] robust_008/cache128/nn: OFF=3.696s ON=4.127s delta=+11.67%
+[9/200] robust_009/cache128/nn: OFF=3.797s ON=3.929s delta=+3.48%
+[10/200] robust_010/cache128/nn: OFF=3.684s ON=3.969s delta=+7.76%
+Completed 10/200 cases under results/final_gpu8defer_top8_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.22it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 142.62it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 154.84it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 160.41it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 163.23it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 166.26it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 167.58it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 169.80it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 171.46it/s]
+[1/200] robust_001/cache128/nn: OFF=3.678s ON=3.784s delta=+2.86%
+[2/200] robust_002/cache128/nn: OFF=3.633s ON=3.729s delta=+2.63%
+[3/200] robust_003/cache128/nn: OFF=4.036s ON=4.150s delta=+2.83%
+[4/200] robust_004/cache128/nn: OFF=3.844s ON=3.949s delta=+2.74%
+[5/200] robust_005/cache128/nn: OFF=3.791s ON=3.893s delta=+2.67%
+[6/200] robust_006/cache128/nn: OFF=4.017s ON=4.187s delta=+4.23%
+[7/200] robust_007/cache128/nn: OFF=3.652s ON=3.766s delta=+3.13%
+[8/200] robust_008/cache128/nn: OFF=3.695s ON=3.795s delta=+2.70%
+[9/200] robust_009/cache128/nn: OFF=3.766s ON=3.878s delta=+2.98%
+[10/200] robust_010/cache128/nn: OFF=3.693s ON=3.792s delta=+2.70%
+Completed 10/200 cases under results/final_gpu8guard_top8_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 116.00it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 144.61it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 157.24it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 162.85it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 165.45it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 168.14it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.51it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 171.01it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 173.19it/s]
+[1/200] robust_001/cache128/nn: OFF=3.682s ON=3.796s delta=+3.09%
+[2/200] robust_002/cache128/nn: OFF=3.634s ON=3.706s delta=+1.99%
+[3/200] robust_003/cache128/nn: OFF=3.918s ON=4.010s delta=+2.35%
+[4/200] robust_004/cache128/nn: OFF=3.982s ON=3.945s delta=-0.92%
+[5/200] robust_005/cache128/nn: OFF=3.921s ON=4.162s delta=+6.14%
+[6/200] robust_006/cache128/nn: OFF=4.078s ON=4.184s delta=+2.60%
+[7/200] robust_007/cache128/nn: OFF=3.924s ON=4.021s delta=+2.47%
+[8/200] robust_008/cache128/nn: OFF=3.997s ON=3.846s delta=-3.77%
+[9/200] robust_009/cache128/nn: OFF=3.787s ON=3.905s delta=+3.11%
+[10/200] robust_010/cache128/nn: OFF=3.702s ON=3.784s delta=+2.21%
+Completed 10/200 cases under results/final_gpu8guard_top8_t095_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+PREFETCH ORDER RUNS DONE

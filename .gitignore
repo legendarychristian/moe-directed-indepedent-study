@@ -1,5 +1,3 @@
 __pycache__/
 *.pyc
-*.pt
-data/
-results/
+.venv/
