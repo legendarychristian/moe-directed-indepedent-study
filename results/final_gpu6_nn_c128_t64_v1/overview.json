@@ -1,0 +1,29 @@
+{
+  "completed_cases": 200,
+  "expected_cases": 200,
+  "summary_by_config": [
+    {
+      "cache_size": 128,
+      "predictor": "nn",
+      "n_prompts": 200,
+      "prompt_median_latency_change_pct": 10.118753360412125,
+      "prompt_mean_latency_change_pct": 9.357098634038547,
+      "prompts_faster": 11,
+      "paired_runs_faster": 11,
+      "total_paired_runs": 200,
+      "median_off_latency_s": 12.122564036515541,
+      "median_on_latency_s": 13.419602103997022,
+      "median_off_ttft_ms": 3043.1456594960764,
+      "median_on_ttft_ms": 3039.540665500681,
+      "median_off_tpot_ms": 144.87699857919426,
+      "median_on_tpot_ms": 165.3277618491316,
+      "median_off_decode_tokens_per_s": 6.902407435489945,
+      "median_on_decode_tokens_per_s": 6.048591675840062,
+      "median_off_hit_rate": 0.43685560840143,
+      "median_on_hit_rate": 0.44613282522808734,
+      "median_off_total_transfers": 4837.5,
+      "median_on_total_transfers": 4841.5
+    }
+  ],
+  "interpretation_note": "Primary unit is prompt. Each predictor's OFF rows are its own paired no-prefetch baseline; do not double-count baseline runs as independent prompts. Mean predictor retains the same NN similarity gate. No profilers enabled."
+}

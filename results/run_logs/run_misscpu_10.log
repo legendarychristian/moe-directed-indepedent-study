@@ -1,0 +1,73 @@
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.08it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 142.74it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 155.23it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 161.33it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 164.06it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 166.92it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 168.48it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 169.72it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 171.95it/s]
+[1/200] robust_001/cache128/nn: OFF=3.275s ON=3.486s delta=+6.46%
+[2/200] robust_002/cache128/nn: OFF=3.192s ON=3.302s delta=+3.46%
+[3/200] robust_003/cache128/nn: OFF=3.540s ON=3.667s delta=+3.59%
+[4/200] robust_004/cache128/nn: OFF=3.392s ON=3.509s delta=+3.44%
+[5/200] robust_005/cache128/nn: OFF=3.346s ON=3.460s delta=+3.42%
+[6/200] robust_006/cache128/nn: OFF=3.392s ON=3.510s delta=+3.48%
+[7/200] robust_007/cache128/nn: OFF=3.257s ON=3.440s delta=+5.62%
+[8/200] robust_008/cache128/nn: OFF=3.255s ON=3.375s delta=+3.67%
+[9/200] robust_009/cache128/nn: OFF=3.320s ON=3.441s delta=+3.63%
+[10/200] robust_010/cache128/nn: OFF=3.257s ON=3.369s delta=+3.43%
+Completed 10/200 cases under results/final_gpu8idx_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.86it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 144.38it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 156.86it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 162.78it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 165.26it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 167.85it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.20it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 170.04it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 172.86it/s]
+[1/200] robust_001/cache128/nn: OFF=2.469s ON=2.570s delta=+4.09%
+[2/200] robust_002/cache128/nn: OFF=2.385s ON=2.598s delta=+8.92%
+[3/200] robust_003/cache128/nn: OFF=2.545s ON=2.718s delta=+6.83%
+[4/200] robust_004/cache128/nn: OFF=2.552s ON=2.707s delta=+6.10%
+[5/200] robust_005/cache128/nn: OFF=2.513s ON=2.626s delta=+4.49%
+[6/200] robust_006/cache128/nn: OFF=2.471s ON=2.819s delta=+14.09%
+Traceback (most recent call last):
+  File "/workspace/moe-directed-indepedent-study/experiments/benchmark_persistent.py", line 251, in <module>
+    main()
+  File "/workspace/moe-directed-indepedent-study/experiments/benchmark_persistent.py", line 229, in main
+    s = write_case(case_dir, engine, cell["prompt"], a, cap, method, history_sha, env)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/moe-directed-indepedent-study/experiments/benchmark_persistent.py", line 61, in write_case
+    raise RuntimeError("Prefetch changed generated tokens")
+RuntimeError: Prefetch changed generated tokens
+200 prompts × 1 configurations; already complete: 6/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 115.41it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 144.13it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 156.79it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 162.65it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 165.11it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 168.09it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.41it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 170.73it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 173.13it/s]
+[7/200] robust_007/cache128/nn: OFF=2.407s ON=2.866s delta=+19.07%
+[8/200] robust_008/cache128/nn: OFF=2.477s ON=2.643s delta=+6.68%
+[9/200] robust_009/cache128/nn: OFF=2.497s ON=2.664s delta=+6.69%
+[10/200] robust_010/cache128/nn: OFF=2.449s ON=2.604s delta=+6.35%
+Completed 10/200 cases under results/final_misscpu_s0.34_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 114.33it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 142.04it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 155.09it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 161.49it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 164.38it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 167.45it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 168.81it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 170.12it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 172.01it/s]
+[1/200] robust_001/cache128/nn: OFF=2.652s ON=3.047s delta=+14.88%
+[2/200] robust_002/cache128/nn: OFF=2.416s ON=2.461s delta=+1.84%
+[3/200] robust_003/cache128/nn: OFF=2.467s ON=2.610s delta=+5.78%
+[4/200] robust_004/cache128/nn: OFF=2.487s ON=2.584s delta=+3.91%
+[5/200] robust_005/cache128/nn: OFF=2.477s ON=2.603s delta=+5.09%
+[6/200] robust_006/cache128/nn: OFF=2.490s ON=2.538s delta=+1.93%
+[7/200] robust_007/cache128/nn: OFF=2.394s ON=2.566s delta=+7.19%
+[8/200] robust_008/cache128/nn: OFF=2.603s ON=3.100s delta=+19.10%
+[9/200] robust_009/cache128/nn: OFF=2.929s ON=2.731s delta=-6.77%
+[10/200] robust_010/cache128/nn: OFF=2.350s ON=2.529s delta=+7.60%
+Completed 10/200 cases under results/final_misscpu_s0.2_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 116.46it/s]Loading weights:  21%|██        | 37/179 [00:00<00:00, 144.21it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 157.10it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 162.75it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 165.55it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 168.41it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 169.39it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 169.25it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 172.59it/s]
+[1/200] robust_001/cache128/nn: OFF=2.856s ON=2.736s delta=-4.18%
+[2/200] robust_002/cache128/nn: OFF=2.747s ON=2.958s delta=+7.68%
+[3/200] robust_003/cache128/nn: OFF=2.786s ON=3.049s delta=+9.47%
+[4/200] robust_004/cache128/nn: OFF=3.011s ON=3.301s delta=+9.64%
+[5/200] robust_005/cache128/nn: OFF=2.778s ON=2.909s delta=+4.71%
+[6/200] robust_006/cache128/nn: OFF=2.814s ON=2.957s delta=+5.08%
+[7/200] robust_007/cache128/nn: OFF=2.579s ON=2.823s delta=+9.47%
+[8/200] robust_008/cache128/nn: OFF=2.606s ON=2.767s delta=+6.17%
+[9/200] robust_009/cache128/nn: OFF=2.650s ON=3.023s delta=+14.11%
+[10/200] robust_010/cache128/nn: OFF=2.839s ON=3.129s delta=+10.20%
+Completed 10/200 cases under results/final_misscpu_s0.5_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+MISSCPU RUNS DONE

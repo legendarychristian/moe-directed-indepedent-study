@@ -1,0 +1,115 @@
+Pinning code swapped in
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 105.29it/s]Loading weights:  21%|██        | 37/179 [00:00<00:01, 137.80it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 152.25it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 159.65it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 162.59it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 164.84it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 165.78it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 167.11it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 168.83it/s]
+[ok] robust_001 prefetch=False: tokens identical=True elapsed 7.22s -> 3.91s differences (old, new): none
+[ok] robust_001 prefetch=True: tokens identical=True elapsed 8.65s -> 3.85s differences (old, new): none
+[ok] robust_002 prefetch=False: tokens identical=True elapsed 7.09s -> 3.68s differences (old, new): none
+[ok] robust_002 prefetch=True: tokens identical=True elapsed 8.69s -> 3.75s differences (old, new): none
+[ok] robust_003 prefetch=False: tokens identical=True elapsed 7.75s -> 3.97s differences (old, new): none
+[ok] robust_003 prefetch=True: tokens identical=True elapsed 9.23s -> 4.09s differences (old, new): none
+MRS decisions unchanged
+200 prompts × 1 configurations; already complete: 0/200
+Loading model ONCE for cache=128, predictor=nn ...
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/179 [00:00<00:01, 114.37it/s]Loading weights:  21%|██        | 37/179 [00:00<00:01, 141.51it/s]Loading weights:  33%|███▎      | 59/179 [00:00<00:00, 154.82it/s]Loading weights:  45%|████▌     | 81/179 [00:00<00:00, 160.75it/s]Loading weights:  58%|█████▊    | 103/179 [00:00<00:00, 161.16it/s]Loading weights:  70%|██████▉   | 125/179 [00:00<00:00, 159.77it/s]Loading weights:  82%|████████▏ | 147/179 [00:00<00:00, 158.24it/s]Loading weights:  94%|█████████▍| 169/179 [00:01<00:00, 156.15it/s]Loading weights: 100%|██████████| 179/179 [00:01<00:00, 163.92it/s]
+[1/200] robust_001/cache128/nn: OFF=3.705s ON=3.984s delta=+7.54%
+[2/200] robust_002/cache128/nn: OFF=3.685s ON=4.000s delta=+8.53%
+[3/200] robust_003/cache128/nn: OFF=3.953s ON=4.220s delta=+6.75%
+[4/200] robust_004/cache128/nn: OFF=4.145s ON=4.102s delta=-1.03%
+[5/200] robust_005/cache128/nn: OFF=3.811s ON=4.177s delta=+9.61%
+[6/200] robust_006/cache128/nn: OFF=3.892s ON=4.103s delta=+5.41%
+[7/200] robust_007/cache128/nn: OFF=3.682s ON=3.933s delta=+6.80%
+[8/200] robust_008/cache128/nn: OFF=3.713s ON=4.071s delta=+9.64%
+[9/200] robust_009/cache128/nn: OFF=3.969s ON=3.999s delta=+0.76%
+[10/200] robust_010/cache128/nn: OFF=3.698s ON=4.074s delta=+10.18%
+[11/200] robust_011/cache128/nn: OFF=3.668s ON=3.958s delta=+7.91%
+[12/200] robust_012/cache128/nn: OFF=3.888s ON=4.135s delta=+6.36%
+[13/200] robust_013/cache128/nn: OFF=3.741s ON=4.330s delta=+15.75%
+[14/200] robust_014/cache128/nn: OFF=3.643s ON=4.008s delta=+10.02%
+[15/200] robust_015/cache128/nn: OFF=3.504s ON=3.948s delta=+12.67%
+[16/200] robust_016/cache128/nn: OFF=3.790s ON=4.033s delta=+6.41%
+[17/200] robust_017/cache128/nn: OFF=3.970s ON=4.206s delta=+5.95%
+[18/200] robust_018/cache128/nn: OFF=3.811s ON=3.799s delta=-0.32%
+[19/200] robust_019/cache128/nn: OFF=3.809s ON=4.064s delta=+6.69%
+[20/200] robust_020/cache128/nn: OFF=3.675s ON=4.022s delta=+9.44%
+[21/200] robust_021/cache128/nn: OFF=3.712s ON=4.018s delta=+8.26%
+[22/200] robust_022/cache128/nn: OFF=3.956s ON=3.906s delta=-1.25%
+[23/200] robust_023/cache128/nn: OFF=3.756s ON=4.030s delta=+7.29%
+[24/200] robust_024/cache128/nn: OFF=3.823s ON=4.058s delta=+6.17%
+[25/200] robust_025/cache128/nn: OFF=3.999s ON=4.186s delta=+4.66%
+[26/200] robust_026/cache128/nn: OFF=3.645s ON=4.184s delta=+14.77%
+[27/200] robust_027/cache128/nn: OFF=3.821s ON=4.078s delta=+6.73%
+[28/200] robust_028/cache128/nn: OFF=4.000s ON=4.257s delta=+6.44%
+[29/200] robust_029/cache128/nn: OFF=3.832s ON=4.055s delta=+5.81%
+[30/200] robust_030/cache128/nn: OFF=4.026s ON=4.438s delta=+10.22%
+[31/200] robust_031/cache128/nn: OFF=3.875s ON=4.147s delta=+7.04%
+[32/200] robust_032/cache128/nn: OFF=3.582s ON=4.024s delta=+12.33%
+[33/200] robust_033/cache128/nn: OFF=3.813s ON=4.043s delta=+6.03%
+[34/200] robust_034/cache128/nn: OFF=3.788s ON=4.293s delta=+13.32%
+[35/200] robust_035/cache128/nn: OFF=3.900s ON=4.258s delta=+9.19%
+[36/200] robust_036/cache128/nn: OFF=3.838s ON=4.140s delta=+7.87%
+[37/200] robust_037/cache128/nn: OFF=3.614s ON=3.877s delta=+7.29%
+[38/200] robust_038/cache128/nn: OFF=3.865s ON=4.205s delta=+8.80%
+[39/200] robust_039/cache128/nn: OFF=3.845s ON=4.061s delta=+5.63%
+[40/200] robust_040/cache128/nn: OFF=3.594s ON=3.959s delta=+10.15%
+[41/200] robust_041/cache128/nn: OFF=3.916s ON=4.192s delta=+7.05%
+[42/200] robust_042/cache128/nn: OFF=3.788s ON=4.042s delta=+6.69%
+[43/200] robust_043/cache128/nn: OFF=4.023s ON=4.121s delta=+2.43%
+[44/200] robust_044/cache128/nn: OFF=3.964s ON=4.082s delta=+2.98%
+[45/200] robust_045/cache128/nn: OFF=3.640s ON=3.849s delta=+5.74%
+[46/200] robust_046/cache128/nn: OFF=3.783s ON=4.029s delta=+6.49%
+[47/200] robust_047/cache128/nn: OFF=3.769s ON=4.083s delta=+8.34%
+[48/200] robust_048/cache128/nn: OFF=3.853s ON=4.075s delta=+5.76%
+[49/200] robust_049/cache128/nn: OFF=3.735s ON=3.970s delta=+6.28%
+[50/200] robust_050/cache128/nn: OFF=3.683s ON=3.990s delta=+8.33%
+[51/200] robust_051/cache128/nn: OFF=3.714s ON=3.954s delta=+6.45%
+[52/200] robust_052/cache128/nn: OFF=4.033s ON=4.130s delta=+2.42%
+[53/200] robust_053/cache128/nn: OFF=3.833s ON=4.283s delta=+11.74%
+[54/200] robust_054/cache128/nn: OFF=3.766s ON=4.038s delta=+7.22%
+[55/200] robust_055/cache128/nn: OFF=3.695s ON=4.234s delta=+14.58%
+[56/200] robust_056/cache128/nn: OFF=3.984s ON=4.155s delta=+4.30%
+[57/200] robust_057/cache128/nn: OFF=3.887s ON=4.132s delta=+6.30%
+[58/200] robust_058/cache128/nn: OFF=3.666s ON=3.989s delta=+8.81%
+[59/200] robust_059/cache128/nn: OFF=3.785s ON=4.130s delta=+9.14%
+[60/200] robust_060/cache128/nn: OFF=3.972s ON=4.197s delta=+5.65%
+[61/200] robust_061/cache128/nn: OFF=3.816s ON=4.196s delta=+9.97%
+[62/200] robust_062/cache128/nn: OFF=3.978s ON=4.200s delta=+5.58%
+[63/200] robust_063/cache128/nn: OFF=3.832s ON=4.053s delta=+5.75%
+[64/200] robust_064/cache128/nn: OFF=3.951s ON=4.294s delta=+8.68%
+[65/200] robust_065/cache128/nn: OFF=3.542s ON=4.012s delta=+13.28%
+[66/200] robust_066/cache128/nn: OFF=3.764s ON=4.002s delta=+6.33%
+[67/200] robust_067/cache128/nn: OFF=4.017s ON=4.407s delta=+9.73%
+[68/200] robust_068/cache128/nn: OFF=3.687s ON=4.040s delta=+9.55%
+[69/200] robust_069/cache128/nn: OFF=4.025s ON=4.082s delta=+1.42%
+[70/200] robust_070/cache128/nn: OFF=3.636s ON=3.946s delta=+8.53%
+[71/200] robust_071/cache128/nn: OFF=3.965s ON=4.303s delta=+8.50%
+[72/200] robust_072/cache128/nn: OFF=4.199s ON=4.436s delta=+5.64%
+[73/200] robust_073/cache128/nn: OFF=3.782s ON=4.081s delta=+7.90%
+[74/200] robust_074/cache128/nn: OFF=3.532s ON=3.724s delta=+5.43%
+[75/200] robust_075/cache128/nn: OFF=3.705s ON=3.972s delta=+7.20%
+[76/200] robust_076/cache128/nn: OFF=3.476s ON=3.677s delta=+5.78%
+[77/200] robust_077/cache128/nn: OFF=3.631s ON=3.952s delta=+8.84%
+[78/200] robust_078/cache128/nn: OFF=4.043s ON=4.224s delta=+4.46%
+[79/200] robust_079/cache128/nn: OFF=3.586s ON=3.976s delta=+10.88%
+[80/200] robust_080/cache128/nn: OFF=3.657s ON=4.029s delta=+10.16%
+[81/200] robust_081/cache128/nn: OFF=3.868s ON=4.076s delta=+5.37%
+[82/200] robust_082/cache128/nn: OFF=3.729s ON=4.303s delta=+15.41%
+[83/200] robust_083/cache128/nn: OFF=3.754s ON=4.080s delta=+8.70%
+[84/200] robust_084/cache128/nn: OFF=4.026s ON=4.462s delta=+10.82%
+[85/200] robust_085/cache128/nn: OFF=3.762s ON=4.084s delta=+8.54%
+[86/200] robust_086/cache128/nn: OFF=3.655s ON=3.951s delta=+8.09%
+[87/200] robust_087/cache128/nn: OFF=3.689s ON=3.872s delta=+4.95%
+[88/200] robust_088/cache128/nn: OFF=3.870s ON=4.164s delta=+7.62%
+[89/200] robust_089/cache128/nn: OFF=3.686s ON=4.206s delta=+14.11%
+[90/200] robust_090/cache128/nn: OFF=3.682s ON=3.935s delta=+6.87%
+[91/200] robust_091/cache128/nn: OFF=4.091s ON=4.131s delta=+0.99%
+[92/200] robust_092/cache128/nn: OFF=3.833s ON=4.161s delta=+8.56%
+[93/200] robust_093/cache128/nn: OFF=3.916s ON=4.036s delta=+3.07%
+[94/200] robust_094/cache128/nn: OFF=3.763s ON=3.951s delta=+4.97%
+[95/200] robust_095/cache128/nn: OFF=3.673s ON=4.051s delta=+10.29%
+[96/200] robust_096/cache128/nn: OFF=3.942s ON=4.055s delta=+2.87%
+[97/200] robust_097/cache128/nn: OFF=3.901s ON=4.132s delta=+5.92%
+[98/200] robust_098/cache128/nn: OFF=3.857s ON=3.794s delta=-1.63%
+[99/200] robust_099/cache128/nn: OFF=3.707s ON=3.965s delta=+6.95%
+[100/200] robust_100/cache128/nn: OFF=3.829s ON=4.179s delta=+9.15%
+Completed 100/200 cases under results/final_gpu8pin_top8_nn_c128_t64_v1
+Partial run; repeat the same command to resume.
+PIN RUN DONE
